@@ -1,0 +1,2212 @@
+1
+00:00:00,510 --> 00:00:03,923
+Trip B fills the truck exactly.
+We fixed the calculation
+
+2
+00:00:03,923 --> 00:00:07,397
+in a separate Fabric workspace,
+and all six tests passed.
+
+3
+00:00:08,747 --> 00:00:11,302
+Would you put that change
+into the shared workspace?
+
+4
+00:00:13,732 --> 00:00:17,422
+In Azure DevOps, we'll open a
+pull request, review the actual
+
+5
+00:00:17,422 --> 00:00:20,869
+changes, and decide what needs
+to happen before we merge.
+
+6
+00:00:22,249 --> 00:00:25,440
+Then we'll check the
+result in Fabric. That's
+
+7
+00:00:25,440 --> 00:00:28,985
+version control in practice
+for DP-700 and DP-600.
+
+8
+00:00:31,125 --> 00:00:34,087
+We're at step four of seven.
+We have two versions of
+
+9
+00:00:34,087 --> 00:00:36,993
+our notebook. Today we
+decide what belongs on main.
+
+10
+00:00:41,793 --> 00:00:43,958
+Here's where we're
+heading. A completed pull
+
+11
+00:00:43,958 --> 00:00:46,222
+request gives us a record
+of what we accepted.
+
+12
+00:00:49,302 --> 00:00:51,289
+And here's the result in our original
+
+13
+00:00:51,289 --> 00:00:53,706
+workspace. Trip B now
+agrees with the driver.
+
+14
+00:00:56,150 --> 00:00:58,789
+Let's go back to the
+saved table from Chapter
+
+15
+00:00:58,789 --> 00:01:01,017
+One. Our six trips use synthetic data.
+
+16
+00:01:01,847 --> 00:01:05,718
+Look at the second row. Rimu
+carried eighteen thousand litres
+
+17
+00:01:05,718 --> 00:01:09,144
+from Timaru. Its capacity is
+eighteen thousand litres.
+
+18
+00:01:14,405 --> 00:01:17,740
+Read across. Yes means we
+predicted a trailer was needed.
+
+19
+00:01:17,740 --> 00:01:20,782
+No means the driver reported
+travelling without one.
+
+20
+00:01:21,612 --> 00:01:25,649
+Review means the two answers disagree.
+The load fits, so we want to
+
+21
+00:01:25,649 --> 00:01:29,566
+change our prediction. Keep the
+driver's record exactly as it is.
+
+22
+00:01:31,012 --> 00:01:33,731
+Here's the actual test
+output from Chapter Three.
+
+23
+00:01:33,731 --> 00:01:36,395
+We used the same inputs
+in a separate lakehouse.
+
+24
+00:01:37,225 --> 00:01:39,968
+Compare the two versions
+of B. The prediction
+
+25
+00:01:39,968 --> 00:01:42,772
+moved from Yes to No,
+and Review became Agree.
+
+26
+00:01:43,602 --> 00:01:46,888
+All five other rows stayed the
+same. That's good evidence for
+
+27
+00:01:46,888 --> 00:01:50,337
+the calculation we tested. Let's
+see what we'd actually deliver.
+
+28
+00:01:52,006 --> 00:01:56,989
+Open our training project in Azure
+DevOps. Choose Repos, then Branches.
+
+29
+00:01:57,819 --> 00:02:01,686
+A branch is a name pointing to a
+saved revision, called a commit.
+
+30
+00:02:01,686 --> 00:02:05,077
+The latest commit on that
+branch is its tip. Here's main.
+
+31
+00:02:05,907 --> 00:02:09,755
+Now look at fix, slash, trip
+B capacity. Its identifier
+
+32
+00:02:09,755 --> 00:02:13,184
+starts with two D. This
+is the version we tested.
+
+33
+00:02:14,014 --> 00:02:17,386
+If you're following along later,
+the branch names may point to
+
+34
+00:02:17,386 --> 00:02:20,650
+newer revisions. Use the recorded
+commit links in the guide.
+
+35
+00:02:21,590 --> 00:02:24,616
+Start with the revision
+beginning D six five zero. Both
+
+36
+00:02:24,616 --> 00:02:27,753
+branches pointed here when we
+created the feature branch.
+
+37
+00:02:28,793 --> 00:02:31,654
+The correction added one
+commit, with that original
+
+38
+00:02:31,654 --> 00:02:34,683
+revision as its parent. Only
+the feature branch moved.
+
+39
+00:02:35,723 --> 00:02:39,228
+A merge brings changes from one
+line of development into another.
+
+40
+00:02:39,228 --> 00:02:42,572
+First we need to decide which
+changes we're willing to accept.
+
+41
+00:02:43,532 --> 00:02:46,840
+Back in Fabric, open Source
+control in Trailer Dev.
+
+42
+00:02:46,840 --> 00:02:50,472
+Match main and its last synced
+revision to Azure DevOps.
+
+43
+00:02:55,516 --> 00:02:58,506
+Check Changes for local edits
+and Updates for incoming
+
+44
+00:02:58,506 --> 00:03:01,219
+revisions. Both lists were
+empty when we started.
+
+45
+00:03:02,079 --> 00:03:05,808
+Repeat that check in Fix Trip
+B. Same repository and fabric
+
+46
+00:03:05,808 --> 00:03:09,537
+folder, different branch. The
+feature revision matches too.
+
+47
+00:03:14,177 --> 00:03:17,417
+Investigate unexpected work
+before continuing. Discarding
+
+48
+00:03:17,417 --> 00:03:20,600
+it to follow a lesson could
+lose someone else's changes.
+
+49
+00:03:21,460 --> 00:03:26,523
+In Azure DevOps, choose Repos, then
+Pull requests. A pull request, often
+
+50
+00:03:26,523 --> 00:03:31,376
+called a P R, proposes bringing
+changes from one branch into another.
+
+51
+00:03:35,843 --> 00:03:38,723
+It gives us a place to
+compare the files, discuss
+
+52
+00:03:38,723 --> 00:03:41,310
+concerns, and keep a
+record of the decision.
+
+53
+00:03:46,160 --> 00:03:48,795
+Check the active list
+first. If there's already
+
+54
+00:03:48,795 --> 00:03:50,981
+a request for this
+correction, open it.
+
+55
+00:03:50,981 --> 00:03:53,167
+Here we'll choose
+Create a pull request
+
+56
+00:03:53,167 --> 00:03:55,578
+from the suggestion for
+our feature branch.
+
+57
+00:03:57,021 --> 00:04:02,409
+Read the direction aloud. From fix,
+slash, trip B capacity, into main.
+
+58
+00:04:03,239 --> 00:04:06,849
+The source supplies our proposed
+changes. The target is the branch we
+
+59
+00:04:06,849 --> 00:04:10,406
+want to update. Reversing them asks
+a completely different question.
+
+60
+00:04:11,236 --> 00:04:14,236
+Creating the request leaves
+both branch tips where they
+
+61
+00:04:14,236 --> 00:04:17,236
+are. Completing it is the
+step that changes the target.
+
+62
+00:04:18,066 --> 00:04:20,993
+Give it a title that names
+the business case. A reviewer
+
+63
+00:04:20,993 --> 00:04:23,660
+should recognise the problem
+before opening a file.
+
+64
+00:04:24,520 --> 00:04:28,461
+In the description, explain what
+happened at exactly eighteen thousand
+
+65
+00:04:28,461 --> 00:04:32,516
+litres, what we expect instead, and
+how we checked the other five trips.
+
+66
+00:04:33,346 --> 00:04:37,371
+If your team provides a template, use
+those prompts to record the evidence.
+
+67
+00:04:38,231 --> 00:04:40,258
+A required reviewer needs to approve
+
+68
+00:04:40,258 --> 00:04:42,454
+before completion.
+An optional reviewer
+
+69
+00:04:42,454 --> 00:04:46,564
+can contribute expertise without being
+individually required to sign off.
+
+70
+00:04:47,394 --> 00:04:51,587
+A linked work item connects the change
+to a bug or business request. Tags
+
+71
+00:04:51,587 --> 00:04:53,828
+help people find
+related reviews. We'll
+
+72
+00:04:53,828 --> 00:04:55,781
+keep this training example simple.
+
+73
+00:04:56,641 --> 00:04:58,949
+Leave auto complete off so we control
+
+74
+00:04:58,949 --> 00:05:01,382
+when this merges.
+Open the arrow beside
+
+75
+00:05:01,382 --> 00:05:03,939
+Create. An active
+request tells reviewers
+
+76
+00:05:03,939 --> 00:05:06,185
+the work is ready for formal review.
+
+77
+00:05:07,015 --> 00:05:09,367
+Choose Create as draft
+while we inspect
+
+78
+00:05:09,367 --> 00:05:11,237
+our own proposal. A draft can't
+
+79
+00:05:11,237 --> 00:05:15,278
+be completed. Publishing it later
+starts the normal review process.
+
+80
+00:05:16,138 --> 00:05:18,589
+Here is our request.
+Overview brings the
+
+81
+00:05:18,589 --> 00:05:20,794
+description, conversation and review
+
+82
+00:05:20,794 --> 00:05:23,429
+status together. The
+number identifies this
+
+83
+00:05:23,429 --> 00:05:25,818
+discussion even if
+we add more commits.
+
+84
+00:05:27,145 --> 00:05:30,001
+Choose Files. We're comparing
+the proposed result
+
+85
+00:05:30,001 --> 00:05:32,741
+against main. That
+comparison is called a diff.
+
+86
+00:05:33,571 --> 00:05:36,256
+Expand the fabric folder
+and find the Python
+
+87
+00:05:36,256 --> 00:05:38,819
+file inside Trailer
+Baseline dot Notebook.
+
+88
+00:05:38,819 --> 00:05:41,381
+This one file contains
+the calculation and
+
+89
+00:05:41,381 --> 00:05:44,127
+information Fabric uses
+to open the notebook.
+
+90
+00:05:48,222 --> 00:05:51,483
+Start with line sixty two. A
+minus sign marks what would
+
+91
+00:05:51,483 --> 00:05:54,570
+come out of main. A plus
+sign marks what would go in.
+
+92
+00:05:55,400 --> 00:05:58,034
+Read the old condition.
+Greater than or equal
+
+93
+00:05:58,034 --> 00:06:00,786
+to includes a truck filled
+exactly to capacity.
+
+94
+00:06:01,616 --> 00:06:05,958
+Read the new condition. Greater
+than excludes equality. We've
+
+95
+00:06:05,958 --> 00:06:10,514
+removed one character. Git shows
+one line removed and one added.
+
+96
+00:06:14,761 --> 00:06:18,670
+Now look at the totals. Four lines
+removed. Four lines added. If the
+
+97
+00:06:18,670 --> 00:06:22,464
+correction accounts for one
+replacement, what are the other three?
+
+98
+00:06:23,914 --> 00:06:27,862
+Scroll back up to the metadata. These
+lines start with a hash, so Python
+
+99
+00:06:27,862 --> 00:06:31,756
+treats them as comments. Fabric reads
+them when it builds the notebook.
+
+100
+00:06:32,586 --> 00:06:35,693
+Line eleven changes the
+default lakehouse identifier.
+
+101
+00:06:35,693 --> 00:06:38,624
+The name on the next line
+still says Trailer Lake.
+
+102
+00:06:39,454 --> 00:06:43,276
+Line thirteen changes the workspace
+that owns that lakehouse. Line
+
+103
+00:06:43,276 --> 00:06:46,924
+sixteen changes the identifier
+in the list of known lakehouses.
+
+104
+00:06:47,754 --> 00:06:50,931
+Put yourself in the reviewer's
+chair. Identify the problem,
+
+105
+00:06:50,931 --> 00:06:54,055
+the objective, the constraint
+and the evidence you'd need.
+
+106
+00:06:54,995 --> 00:06:58,849
+Six tests pass, but the pull request
+also changes three lakehouse
+
+107
+00:06:58,849 --> 00:07:02,880
+references. Dev must keep its own
+data. What should the reviewer do?
+
+108
+00:07:04,440 --> 00:07:07,375
+Option A. Approve because
+only Trip B changed.
+
+109
+00:07:08,415 --> 00:07:11,766
+Option B. Merge and rely on
+a deployment rule in Test.
+
+110
+00:07:12,806 --> 00:07:15,625
+Option C. Request a
+revision and proof that
+
+111
+00:07:15,625 --> 00:07:18,116
+each workspace uses its own lakehouse.
+
+112
+00:07:24,476 --> 00:07:28,023
+Choose C. Request a revision and
+proof of the binding. The binding
+
+113
+00:07:28,023 --> 00:07:31,141
+is the link between the notebook
+and the resource it uses.
+
+114
+00:07:32,181 --> 00:07:34,510
+The six tests tell us
+what the calculation
+
+115
+00:07:34,510 --> 00:07:36,506
+returned. A deployment rule can help
+
+116
+00:07:36,506 --> 00:07:38,779
+when we promote to
+Test. Neither tells us
+
+117
+00:07:38,779 --> 00:07:40,942
+where Dev will read
+after a Git update.
+
+118
+00:07:42,034 --> 00:07:44,967
+Look at the workspace
+identifier on the added
+
+119
+00:07:44,967 --> 00:07:48,227
+line. It starts with one
+A B C. That's Fix Trip B.
+
+120
+00:07:49,057 --> 00:07:53,608
+Our notebook reads a relative path,
+Files, slash, trips dot C S V.
+
+121
+00:07:53,608 --> 00:07:58,643
+There's no workspace in that path.
+Spark starts at the default lakehouse.
+
+122
+00:07:59,583 --> 00:08:02,900
+Imagine we accept those references
+unchanged. Someone opens
+
+123
+00:08:02,900 --> 00:08:06,217
+Trailer Baseline in Dev and
+runs the corrected calculation.
+
+124
+00:08:07,257 --> 00:08:10,226
+The notebook could read the
+feature files. Remember,
+
+125
+00:08:10,226 --> 00:08:12,625
+we deliberately made
+the inputs identical.
+
+126
+00:08:13,665 --> 00:08:16,935
+It could pass every one of our
+tests. Now imagine the next
+
+127
+00:08:16,935 --> 00:08:20,148
+developer changes a feature
+file to test an unusual load.
+
+128
+00:08:21,188 --> 00:08:24,981
+Our shared report could change. A
+write using that same default could
+
+129
+00:08:24,981 --> 00:08:28,609
+also land in the wrong place. We
+need to prove which data we used.
+
+130
+00:08:29,569 --> 00:08:31,785
+Next to the changed
+workspace reference,
+
+131
+00:08:31,785 --> 00:08:33,724
+choose the comment control. Explain
+
+132
+00:08:33,724 --> 00:08:37,934
+what looks correct, what's at risk and
+how the author can demonstrate a fix.
+
+133
+00:08:38,794 --> 00:08:42,179
+Trip B passes. Where will the
+relative file path resolve
+
+134
+00:08:42,179 --> 00:08:45,504
+in Dev? Show that each notebook
+uses its own lakehouse.
+
+135
+00:08:46,364 --> 00:08:48,608
+Here's the comment on
+the actual request.
+
+136
+00:08:48,608 --> 00:08:50,688
+We have one person playing both roles.
+
+137
+00:08:50,688 --> 00:08:52,714
+This is a self review. An independent
+
+138
+00:08:52,714 --> 00:08:55,068
+reviewer would bring a
+second pair of eyes.
+
+139
+00:08:55,898 --> 00:08:59,135
+Keep the thread active until we
+have evidence. The author can reply
+
+140
+00:08:59,135 --> 00:09:02,468
+here and the reviewer can check the
+new revision before resolving it.
+
+141
+00:09:03,408 --> 00:09:07,351
+On a published request, a reviewer
+can vote. Wait for author asks
+
+142
+00:09:07,351 --> 00:09:11,414
+for a revision. For a required
+reviewer, that vote blocks approval.
+
+143
+00:09:12,454 --> 00:09:15,174
+Reject records a stronger
+objection. Explain why
+
+144
+00:09:15,174 --> 00:09:17,667
+in the discussion so
+the author can respond.
+
+145
+00:09:18,707 --> 00:09:22,154
+Approve with suggestions means
+the reviewer is happy to proceed
+
+146
+00:09:22,154 --> 00:09:25,381
+with advice. Approve means the
+reviewer accepts the change.
+
+147
+00:09:26,421 --> 00:09:30,116
+Resolving a comment and approving
+a request are separate decisions.
+
+148
+00:09:31,076 --> 00:09:35,657
+To see what's enforced, open the
+menu on the target branch, main, and
+
+149
+00:09:35,657 --> 00:09:40,305
+choose Branch policies. A policy is
+a rule Azure DevOps checks for us.
+
+150
+00:09:41,135 --> 00:09:43,739
+In this lab the minimum
+number of reviewers
+
+151
+00:09:43,739 --> 00:09:46,100
+is off. We can
+demonstrate the process,
+
+152
+00:09:46,100 --> 00:09:48,159
+but an author completing their own
+
+153
+00:09:48,159 --> 00:09:50,642
+request gives us no
+independent approval.
+
+154
+00:09:51,472 --> 00:09:55,032
+Comment resolution is also off.
+Our review thread is valuable,
+
+155
+00:09:55,032 --> 00:09:58,134
+even though the system doesn't
+require us to close it.
+
+156
+00:09:58,964 --> 00:10:02,459
+The merge type policy can limit
+how changes enter main. We'll
+
+157
+00:10:02,459 --> 00:10:06,241
+compare those choices shortly.
+Leave the lab settings as they are.
+
+158
+00:10:07,181 --> 00:10:10,690
+For a shared project, I'd have
+someone other than the author review
+
+159
+00:10:10,690 --> 00:10:14,355
+the latest changes. Check how the
+policy counts the author's own vote.
+
+160
+00:10:15,395 --> 00:10:18,390
+I'd require comments to be
+resolved. A new commit might
+
+161
+00:10:18,390 --> 00:10:21,113
+also mean an earlier approval
+needs to be renewed.
+
+162
+00:10:22,153 --> 00:10:26,168
+Build validation can run automated
+checks before completion. For our
+
+163
+00:10:26,168 --> 00:10:30,478
+notebook, test the boundary case and
+flag unexpected physical references.
+
+164
+00:10:31,518 --> 00:10:33,760
+Even then, run the
+imported notebook in
+
+165
+00:10:33,760 --> 00:10:36,519
+isolation to check how
+Fabric resolves the link.
+
+166
+00:10:37,479 --> 00:10:41,238
+Here's one tempting answer. In Azure
+DevOps, put the three original
+
+167
+00:10:41,238 --> 00:10:44,549
+values back on the feature
+branch. Keep the new comparison.
+
+168
+00:10:45,379 --> 00:10:48,740
+The overall diff against main
+would look excellent. Just one
+
+169
+00:10:48,740 --> 00:10:51,876
+line of code. Think about the
+next update in Fix Trip B.
+
+170
+00:10:52,816 --> 00:10:55,982
+A commit made directly in the
+repository moves the branch.
+
+171
+00:10:55,982 --> 00:10:59,258
+It leaves the open Fabric
+workspace at its earlier revision.
+
+172
+00:11:00,298 --> 00:11:03,827
+The feature workspace can keep its
+independent attachment while that
+
+173
+00:11:03,827 --> 00:11:07,511
+update is pending. But the repository
+and workspace have drifted apart.
+
+174
+00:11:08,551 --> 00:11:11,922
+With source binding, applying
+the update could point our test
+
+175
+00:11:11,922 --> 00:11:15,128
+notebook back to Dev. We'd have
+to handle that every time.
+
+176
+00:11:16,168 --> 00:11:18,652
+If we only needed to
+rescue the code change, we
+
+177
+00:11:18,652 --> 00:11:21,031
+could take a fresh branch
+from main and apply
+
+178
+00:11:21,031 --> 00:11:23,569
+just the comparison there.
+That still leaves the
+
+179
+00:11:23,569 --> 00:11:26,053
+next developer with the
+same branching problem.
+
+180
+00:11:27,013 --> 00:11:30,103
+Instead, open the
+lakehouse folder on main.
+
+181
+00:11:30,103 --> 00:11:33,480
+Inside the dot platform
+file, find logical I D.
+
+182
+00:11:34,310 --> 00:11:38,379
+It begins with five nine E five.
+A logical identifier lets Fabric
+
+183
+00:11:38,379 --> 00:11:42,136
+recognise corresponding copies
+of an item across workspaces.
+
+184
+00:11:42,996 --> 00:11:46,442
+Switch the file view to the
+feature branch. Compare the full
+
+185
+00:11:46,442 --> 00:11:49,659
+value. It's identical. We
+already have the link we need.
+
+186
+00:11:50,489 --> 00:11:54,460
+This is why comparing names alone can
+mislead us. If I create a brand new
+
+187
+00:11:54,460 --> 00:11:58,540
+lakehouse and type the same name, it
+can have a different logical identity.
+
+188
+00:11:59,480 --> 00:12:01,732
+Here's the design we want. In Git, the
+
+189
+00:12:01,732 --> 00:12:04,458
+notebook refers to the
+logical lakehouse. When
+
+190
+00:12:04,458 --> 00:12:07,006
+Fabric imports the
+definition, it looks for
+
+191
+00:12:07,006 --> 00:12:09,435
+the corresponding item
+in that workspace.
+
+192
+00:12:10,475 --> 00:12:14,311
+In Dev, that gives us the physical
+lakehouse beginning F D B
+
+193
+00:12:14,311 --> 00:12:18,467
+nine. A physical identifier names
+an actual resource we can open.
+
+194
+00:12:19,507 --> 00:12:22,917
+In Fix Trip B, the same logical
+reference should give us
+
+195
+00:12:22,917 --> 00:12:26,205
+a different physical lakehouse,
+beginning F F C three.
+
+196
+00:12:27,245 --> 00:12:29,469
+Both notebooks can
+stay attached to their
+
+197
+00:12:29,469 --> 00:12:31,367
+local data. Having matching logical
+
+198
+00:12:31,367 --> 00:12:33,590
+identifiers is only
+part of the solution.
+
+199
+00:12:33,590 --> 00:12:35,868
+The notebook has to
+use that relationship.
+
+200
+00:12:36,908 --> 00:12:40,752
+Our notebook and lakehouse live
+together in each workspace. Both are
+
+201
+00:12:40,752 --> 00:12:42,958
+tracked. That's a
+good fit for Fabric's
+
+202
+00:12:42,958 --> 00:12:44,654
+lakehouse auto binding in Git.
+
+203
+00:12:45,694 --> 00:12:48,690
+What if every team deliberately
+reads a shared lakehouse in
+
+204
+00:12:48,690 --> 00:12:51,787
+another workspace? That link
+won't follow this local mapping.
+
+205
+00:12:52,827 --> 00:12:55,196
+We could supply the
+correct endpoint through
+
+206
+00:12:55,196 --> 00:12:57,349
+a variable library
+with different values
+
+207
+00:12:57,349 --> 00:12:59,664
+for each environment.
+Session configuration
+
+208
+00:12:59,664 --> 00:13:01,764
+can also override a
+notebook's default.
+
+209
+00:13:02,804 --> 00:13:05,095
+Check the stored
+definition separately.
+
+210
+00:13:05,095 --> 00:13:07,269
+A working session override can hide a
+
+211
+00:13:07,269 --> 00:13:09,619
+bad attachment, and
+values stored in Git
+
+212
+00:13:09,619 --> 00:13:11,910
+can still contain
+physical identifiers.
+
+213
+00:13:12,950 --> 00:13:15,525
+A deployment pipeline
+can promote a solution
+
+214
+00:13:15,525 --> 00:13:17,632
+from Dev to Test. The item owner can
+
+215
+00:13:17,632 --> 00:13:20,091
+set a default lakehouse
+rule in the target
+
+216
+00:13:20,091 --> 00:13:22,198
+stage to override automatic binding.
+
+217
+00:13:23,238 --> 00:13:26,969
+That's useful when Test needs a
+particular resource. Today's Git
+
+218
+00:13:26,969 --> 00:13:30,934
+update won't run that rule. We'll
+explore promotion in Chapter Five.
+
+219
+00:13:31,894 --> 00:13:34,403
+Return to Trailer
+Baseline in Fix Trip B.
+
+220
+00:13:34,403 --> 00:13:37,035
+Check the current
+attachment. The lakehouse
+
+221
+00:13:37,035 --> 00:13:39,544
+belongs to this feature
+workspace. That's
+
+222
+00:13:39,544 --> 00:13:42,114
+the connection we
+established for testing.
+
+223
+00:13:42,974 --> 00:13:46,924
+Open the notebook's own Settings
+and select Git settings. Under Git
+
+224
+00:13:46,924 --> 00:13:49,222
+binding, look at the
+current selection.
+
+225
+00:13:49,222 --> 00:13:51,109
+Lakehouse from source workspace.
+
+226
+00:13:51,939 --> 00:13:56,105
+This explains our surprise in Chapter
+Three. When we branched from Dev, the
+
+227
+00:13:56,105 --> 00:13:58,326
+new notebook kept the
+source attachment.
+
+228
+00:13:58,326 --> 00:13:59,993
+We had to change it ourselves.
+
+229
+00:14:01,243 --> 00:14:04,084
+Choose Lakehouse in new
+workspace. The wording refers to
+
+230
+00:14:04,084 --> 00:14:06,975
+how the notebook should bind
+when it travels through Git.
+
+231
+00:14:07,805 --> 00:14:11,358
+It doesn't create another lakehouse
+here. The panel says the change
+
+232
+00:14:11,358 --> 00:14:15,122
+applies at the next commit. Leave the
+separate Resources setting alone.
+
+233
+00:14:15,982 --> 00:14:19,762
+Back in Source control, check the
+branch before committing. Our open
+
+234
+00:14:19,762 --> 00:14:23,710
+request follows the feature branch.
+That's where this revision belongs.
+
+235
+00:14:24,570 --> 00:14:28,682
+Check what's going out. We're looking
+for notebook configuration. Stop
+
+236
+00:14:28,682 --> 00:14:32,913
+for unexpected code changes, temporary
+tests or a replacement lakehouse.
+
+237
+00:14:37,385 --> 00:14:40,711
+Describe why the notebook should
+bind to the local lakehouse.
+
+238
+00:14:40,711 --> 00:14:43,819
+Commit the reviewed change and
+wait for Fabric to finish.
+
+239
+00:14:44,649 --> 00:14:48,041
+Because we're committing from
+this workspace, we expect it to
+
+240
+00:14:48,041 --> 00:14:51,378
+match its branch afterwards.
+Check both Changes and Updates.
+
+241
+00:14:52,524 --> 00:14:55,671
+Return to Azure DevOps.
+Find the same pull request
+
+242
+00:14:55,671 --> 00:14:58,441
+number. We haven't
+created a second request.
+
+243
+00:14:59,271 --> 00:15:02,713
+Updates shows each push to the source.
+Compare the latest update with
+
+244
+00:15:02,713 --> 00:15:06,255
+the previous one to see what the
+author did in response to the comment.
+
+245
+00:15:07,115 --> 00:15:10,554
+Commits shows the revisions on
+our source branch. One corrected
+
+246
+00:15:10,554 --> 00:15:13,556
+the calculation. The next
+addresses our review finding.
+
+247
+00:15:14,386 --> 00:15:17,124
+A push can include several
+commits, so the number of
+
+248
+00:15:17,124 --> 00:15:20,021
+updates and the number of
+commits needn't always match.
+
+249
+00:15:20,881 --> 00:15:24,402
+Now return to Files and inspect
+all changes against main. Looking
+
+250
+00:15:24,402 --> 00:15:28,084
+only at the latest revision could
+hide a problem introduced earlier.
+
+251
+00:15:28,944 --> 00:15:32,801
+There are now two files. First,
+check the comparison. It's moved
+
+252
+00:15:32,801 --> 00:15:36,477
+down one line to sixty three,
+but it still says greater than.
+
+253
+00:15:37,337 --> 00:15:41,142
+Here's the extra settings file
+Fabric manages for us. Under auto
+
+254
+00:15:41,142 --> 00:15:45,008
+binding, lakehouse says on. Use
+the settings panel to control it.
+
+255
+00:15:45,868 --> 00:15:50,197
+Now look at the default lakehouse.
+Five nine E five. That's the logical
+
+256
+00:15:50,197 --> 00:15:52,453
+identifier we saw in the dot platform
+
+257
+00:15:52,453 --> 00:15:54,953
+file. The workspace
+field contains zeros.
+
+258
+00:15:55,783 --> 00:15:58,151
+The known lakehouse
+has the same logical
+
+259
+00:15:58,151 --> 00:16:00,341
+identifier and a new workspace field,
+
+260
+00:16:00,341 --> 00:16:02,710
+also filled with zeros.
+Fabric generated
+
+261
+00:16:02,710 --> 00:16:05,078
+these values. Don't
+enter them yourself.
+
+262
+00:16:05,938 --> 00:16:09,507
+Let's get evidence for the
+reviewer. First, return to Fix Trip
+
+263
+00:16:09,507 --> 00:16:13,191
+B. Use a fresh Spark session to
+avoid reusing an old attachment.
+
+264
+00:16:14,021 --> 00:16:16,158
+In a temporary check,
+compare the running
+
+265
+00:16:16,158 --> 00:16:18,087
+notebook's workspace, the lakehouse's
+
+266
+00:16:18,087 --> 00:16:20,433
+workspace and the actual
+lakehouse identifier
+
+267
+00:16:20,433 --> 00:16:22,309
+with the item addresses we recorded.
+
+268
+00:16:23,169 --> 00:16:27,612
+The identifiers belong to Fix Trip B.
+Run the first three original cells
+
+269
+00:16:27,612 --> 00:16:29,587
+again. All six results match our
+
+270
+00:16:29,587 --> 00:16:32,178
+expectations. Remove
+the temporary checks.
+
+271
+00:16:33,038 --> 00:16:37,059
+We know the feature copy works. But
+we'd already fixed that attachment by
+
+272
+00:16:37,059 --> 00:16:41,024
+hand in Chapter Three. How can we tell
+whether a fresh import will work?
+
+273
+00:16:42,504 --> 00:16:47,416
+Choose Workspaces, then New workspace.
+Name it Trailer Binding Check, select
+
+274
+00:16:47,416 --> 00:16:52,134
+the Fabric trial and choose Apply. We
+can test here without touching Dev.
+
+275
+00:16:52,994 --> 00:16:55,102
+Open its workspace
+settings and connect
+
+276
+00:16:55,102 --> 00:16:56,777
+Git integration to our training
+
+277
+00:16:56,777 --> 00:17:00,507
+repository. Choose the existing
+feature branch and the fabric folder.
+
+278
+00:17:01,337 --> 00:17:03,882
+This is a second workspace
+reading the same
+
+279
+00:17:03,882 --> 00:17:06,249
+branch. Keep it empty
+before connecting,
+
+280
+00:17:06,249 --> 00:17:08,676
+and bring both tracked
+items in from Git.
+
+281
+00:17:08,676 --> 00:17:10,984
+Don't push changes
+from this workspace.
+
+282
+00:17:11,914 --> 00:17:14,989
+Compare the synced revision with
+the latest source commit we
+
+283
+00:17:14,989 --> 00:17:18,217
+reviewed. Confirm both the notebook
+and the lakehouse are here.
+
+284
+00:17:22,184 --> 00:17:24,995
+We haven't supplied any
+files. Git brought in the
+
+285
+00:17:24,995 --> 00:17:28,151
+definitions. Empty storage
+is exactly what we'd expect.
+
+286
+00:17:29,011 --> 00:17:33,030
+Open the notebook without changing its
+attachments. If we corrected the pin
+
+287
+00:17:33,030 --> 00:17:37,102
+ourselves, we'd lose the very evidence
+this exercise is designed to collect.
+
+288
+00:17:37,962 --> 00:17:41,591
+Compare the actual runtime
+identifiers with this new workspace
+
+289
+00:17:41,591 --> 00:17:44,751
+and its lakehouse. We want
+a third physical lakehouse.
+
+290
+00:17:45,581 --> 00:17:49,733
+There it is, beginning F two B three.
+Neither original object was used.
+
+291
+00:17:49,733 --> 00:17:54,003
+We've proved the mapping on a fresh
+import without reading a single trip.
+
+292
+00:17:54,833 --> 00:17:57,887
+We still need to check what
+happens when we update the
+
+293
+00:17:57,887 --> 00:18:00,999
+existing notebook in Dev.
+That's a different operation.
+
+294
+00:18:01,859 --> 00:18:06,112
+Return to the original thread. Reply
+with the revision, what changed,
+
+295
+00:18:06,112 --> 00:18:10,181
+and the results from both workspaces.
+Then resolve the discussion.
+
+296
+00:18:11,480 --> 00:18:14,217
+A real reviewer should
+check the evidence before
+
+297
+00:18:14,217 --> 00:18:17,124
+signing off. This is still
+our one person exercise.
+
+298
+00:18:22,462 --> 00:18:24,705
+Publish the draft.
+Check the target, the
+
+299
+00:18:24,705 --> 00:18:27,005
+newest commits and any
+policy results. If
+
+300
+00:18:27,005 --> 00:18:29,304
+someone has changed
+main in the meantime,
+
+301
+00:18:29,304 --> 00:18:31,491
+reassess the diff
+against that version.
+
+302
+00:18:32,431 --> 00:18:35,743
+Imagine a second developer also
+started with the old comparison.
+
+303
+00:18:36,783 --> 00:18:40,938
+We removed the equals sign because
+a load exactly at capacity fits.
+
+304
+00:18:41,978 --> 00:18:44,434
+Meanwhile, they changed
+the same line on
+
+305
+00:18:44,434 --> 00:18:46,705
+main to use an adjusted capacity. Git
+
+306
+00:18:46,705 --> 00:18:49,038
+may be unable to combine the two edits
+
+307
+00:18:49,038 --> 00:18:51,433
+automatically. That's
+a merge conflict.
+
+308
+00:18:52,473 --> 00:18:54,857
+Choosing either line
+blindly can lose the
+
+309
+00:18:54,857 --> 00:18:57,242
+other person's work.
+Agree which capacity
+
+310
+00:18:57,242 --> 00:18:59,684
+matters, reconcile the
+edits on the source
+
+311
+00:18:59,684 --> 00:19:01,778
+branch, and test the boundary again.
+
+312
+00:19:02,738 --> 00:19:04,710
+Git can report no conflicts and still
+
+313
+00:19:04,710 --> 00:19:06,788
+give us the wrong
+lakehouse. Here's the
+
+314
+00:19:06,788 --> 00:19:08,920
+actual voting menu.
+We'll leave it alone
+
+315
+00:19:08,920 --> 00:19:10,892
+because we're reviewing our own work.
+
+316
+00:19:11,832 --> 00:19:15,071
+A standard merge commit has
+two parents. One is the old
+
+317
+00:19:15,071 --> 00:19:18,368
+tip of main. The other is the
+tip of the feature branch.
+
+318
+00:19:19,408 --> 00:19:21,198
+Both source commits become part of
+
+319
+00:19:21,198 --> 00:19:23,250
+main's ancestry.
+That's useful when you
+
+320
+00:19:23,250 --> 00:19:25,145
+want to follow every step, including
+
+321
+00:19:25,145 --> 00:19:27,198
+the revision with the
+feature bindings.
+
+322
+00:19:28,238 --> 00:19:30,718
+Rebase and fast forward
+replays the source
+
+323
+00:19:30,718 --> 00:19:33,199
+commits on top of the
+target and moves the
+
+324
+00:19:33,199 --> 00:19:35,443
+target forward. The history is linear.
+
+325
+00:19:35,443 --> 00:19:38,101
+Replayed commits can
+receive new identifiers.
+
+326
+00:19:39,141 --> 00:19:42,469
+A semi linear merge also
+rebases, then adds a two parent
+
+327
+00:19:42,469 --> 00:19:45,440
+merge commit to mark where
+the work came together.
+
+328
+00:19:46,480 --> 00:19:49,768
+Squash takes the combined result
+and makes one new commit on
+
+329
+00:19:49,768 --> 00:19:53,001
+main. Here the calculation and
+its binding belong together.
+
+330
+00:19:54,041 --> 00:19:56,645
+With squash, someone
+stepping back through main
+
+331
+00:19:56,645 --> 00:19:59,359
+won't land on an intermediate
+version pointing to
+
+332
+00:19:59,359 --> 00:20:02,018
+feature data. The pull
+request still records our
+
+333
+00:20:02,018 --> 00:20:04,622
+discussion. We'll retain
+the source branch too.
+
+334
+00:20:05,582 --> 00:20:08,769
+Choose Complete. The initial
+choice here is merge with
+
+335
+00:20:08,769 --> 00:20:12,075
+no fast forward. Open the list
+and select Squash commit.
+
+336
+00:20:12,935 --> 00:20:17,002
+Watch the defaults. Delete the source
+branch was selected. Clear that box.
+
+337
+00:20:17,002 --> 00:20:20,959
+We want to preserve the branch and
+keep the feature workspace connected.
+
+338
+00:20:25,032 --> 00:20:28,051
+Clear the option to close
+associated work items too.
+
+339
+00:20:28,051 --> 00:20:31,245
+We'll keep the standard
+message. Choose Complete merge.
+
+340
+00:20:32,206 --> 00:20:35,385
+Wait for Completed. Here is
+our record of the integration,
+
+341
+00:20:35,385 --> 00:20:38,454
+with a training self review
+and no independent approval.
+
+342
+00:20:39,314 --> 00:20:42,827
+Look at main. The new identifier
+starts with one eight three
+
+343
+00:20:42,827 --> 00:20:46,399
+four. Compare it with the feature
+tip beginning nine A C six.
+
+344
+00:20:47,229 --> 00:20:51,146
+Read the history behind those counts.
+The squash created a new revision
+
+345
+00:20:51,146 --> 00:20:54,623
+on main. The two original commits
+stayed on the feature branch.
+
+346
+00:20:55,483 --> 00:20:59,028
+Open the squash commit. Its
+single parent is our starting
+
+347
+00:20:59,028 --> 00:21:02,946
+revision, D six five zero. Start
+future work from the new main.
+
+348
+00:21:03,886 --> 00:21:06,801
+So far we've merged in Azure
+DevOps. What would we see
+
+349
+00:21:06,801 --> 00:21:09,555
+if we opened the notebook
+right now in Trailer Dev?
+
+350
+00:21:11,115 --> 00:21:13,547
+The workspace needs to
+take the revision from
+
+351
+00:21:13,547 --> 00:21:16,034
+Git. That's an update.
+We haven't done it yet.
+
+352
+00:21:17,074 --> 00:21:19,950
+Promoting the solution from
+Dev to a separate Test
+
+353
+00:21:19,950 --> 00:21:23,228
+workspace would be a deployment.
+That comes next chapter.
+
+354
+00:21:24,188 --> 00:21:27,670
+Return to the original workspace.
+Check the name, main and
+
+355
+00:21:27,670 --> 00:21:30,912
+the last synced revision.
+Inspect the incoming update.
+
+356
+00:21:31,742 --> 00:21:33,838
+We want to keep our
+original lakehouse,
+
+357
+00:21:33,838 --> 00:21:35,342
+its files and the historical
+
+358
+00:21:35,342 --> 00:21:38,782
+table available for comparison.
+What evidence would you collect?
+
+359
+00:21:40,342 --> 00:21:44,718
+Main has the fix. Dev is one reviewed
+update behind with no local edits.
+
+360
+00:21:44,718 --> 00:21:48,668
+How can you verify integration and
+preserve the historical table?
+
+361
+00:21:50,228 --> 00:21:54,082
+Option A. Inspect the update,
+sync Dev, check runtime
+
+362
+00:21:54,082 --> 00:21:57,863
+IDs and compare cells 1–3
+with saved rows read-only.
+
+363
+00:21:58,903 --> 00:22:01,066
+Option B. Update Dev and run all five
+
+364
+00:22:01,066 --> 00:22:03,521
+cells to get a passing
+baseline assertion.
+
+365
+00:22:04,561 --> 00:22:08,617
+Option C. Rerun the feature
+notebook and compare totals.
+
+366
+00:22:14,977 --> 00:22:17,953
+Choose A. Inspect the batch,
+sync the workspace and
+
+367
+00:22:17,953 --> 00:22:20,928
+verify the running notebook
+against the saved rows.
+
+368
+00:22:21,968 --> 00:22:24,623
+Rerunning the feature test
+would check the source
+
+369
+00:22:24,623 --> 00:22:27,115
+again. It can't establish
+what Dev is running.
+
+370
+00:22:27,115 --> 00:22:29,606
+And a passing historical
+comparison would be a
+
+371
+00:22:29,606 --> 00:22:32,261
+surprise when we deliberately
+changed the result.
+
+372
+00:22:33,463 --> 00:22:36,381
+Confirm there's no local work
+waiting in Changes. Check
+
+373
+00:22:36,381 --> 00:22:39,459
+every item under Updates against
+the revision we reviewed.
+
+374
+00:22:44,768 --> 00:22:48,080
+Update all applies the incoming
+batch. Stop if you see
+
+375
+00:22:48,080 --> 00:22:51,514
+unrelated changes, deletions
+or a replacement lakehouse.
+
+376
+00:22:52,553 --> 00:22:55,487
+Here we have one modified
+notebook. Select Update
+
+377
+00:22:55,487 --> 00:22:58,661
+all. In our workspace the
+update started immediately.
+
+378
+00:22:59,521 --> 00:23:01,724
+Match the new synced revision to the
+
+379
+00:23:01,724 --> 00:23:04,110
+squash commit on main.
+Check both lists
+
+380
+00:23:04,110 --> 00:23:06,618
+again. We've verified
+the definition. Now
+
+381
+00:23:06,618 --> 00:23:09,005
+we need to verify the
+running notebook.
+
+382
+00:23:09,865 --> 00:23:13,878
+Here's a real warning in our older
+notebook tab. Another version has been
+
+383
+00:23:13,878 --> 00:23:17,616
+saved. Choose View changes. Don't
+save a stale copy over the update.
+
+384
+00:23:18,476 --> 00:23:21,016
+Compare all five cells.
+Your version still
+
+385
+00:23:21,016 --> 00:23:23,434
+includes equality.
+Saved version has the
+
+386
+00:23:23,434 --> 00:23:25,852
+new greater than
+comparison. We verified
+
+387
+00:23:25,852 --> 00:23:28,150
+there were no unrelated edits to lose.
+
+388
+00:23:29,010 --> 00:23:32,818
+Under Saved version, choose Keep
+this version. Check that the equals
+
+389
+00:23:32,818 --> 00:23:36,457
+sign has gone. Check the lakehouse
+pin and start a fresh session.
+
+390
+00:23:37,317 --> 00:23:39,192
+Before reading any files, check the
+
+391
+00:23:39,192 --> 00:23:41,442
+running workspace and
+notebook. Then check
+
+392
+00:23:41,442 --> 00:23:45,298
+the workspace that owns the default
+lakehouse, and the lakehouse itself.
+
+393
+00:23:49,227 --> 00:23:54,291
+Both workspace identifiers must point
+to Dev. The physical lakehouse must
+
+394
+00:23:54,291 --> 00:23:59,147
+be our original one, starting F D B
+nine. If a check fails, stop here.
+
+395
+00:23:59,977 --> 00:24:02,576
+Check the original inputs
+and saved table. Run
+
+396
+00:24:02,576 --> 00:24:05,176
+only the first three
+original cells, in order.
+
+397
+00:24:06,048 --> 00:24:09,283
+We expect six trips, three
+trucks and six checklist
+
+398
+00:24:09,283 --> 00:24:12,454
+entries. Join them, then
+calculate the prediction.
+
+399
+00:24:13,314 --> 00:24:16,939
+Follow B across the row. Eighteen
+thousand against eighteen
+
+400
+00:24:16,939 --> 00:24:20,748
+thousand. No, No, Agree. That's
+the correction running in Dev.
+
+401
+00:24:21,578 --> 00:24:24,808
+A and C still agree. D still
+needs review because the
+
+402
+00:24:24,808 --> 00:24:28,282
+load exceeds capacity and the
+driver reported no trailer.
+
+403
+00:24:29,112 --> 00:24:32,831
+E is the other way around. The
+load fits but the driver reported
+
+404
+00:24:32,831 --> 00:24:36,143
+a trailer. Don't change those
+answers to force agreement.
+
+405
+00:24:36,973 --> 00:24:41,403
+F has no known capacity and no
+driver answer. Unknown, Unknown,
+
+406
+00:24:41,403 --> 00:24:45,199
+Missing. The left joins kept
+that trip in our results.
+
+407
+00:24:46,059 --> 00:24:50,912
+In the temporary comparison, check for
+six distinct identifiers, A through F.
+
+408
+00:24:50,912 --> 00:24:53,496
+Compare rows by
+identifier so a different
+
+409
+00:24:53,496 --> 00:24:55,764
+display order won't affect the test.
+
+410
+00:24:56,594 --> 00:25:00,362
+Only B is at capacity. Only its
+prediction and classification
+
+411
+00:25:00,362 --> 00:25:03,821
+changed. All five other rows
+match the historical table.
+
+412
+00:25:04,651 --> 00:25:08,050
+Agreements increased from two
+to three. Reviews dropped
+
+413
+00:25:08,050 --> 00:25:10,954
+from three to two. One
+result is still missing.
+
+414
+00:25:11,894 --> 00:25:15,897
+Suppose you chose Run all. Cell four
+compares our new results with the
+
+415
+00:25:15,897 --> 00:25:17,899
+historical table when it exists. We
+
+416
+00:25:17,899 --> 00:25:20,130
+expect that equality
+assertion to fail.
+
+417
+00:25:21,170 --> 00:25:24,194
+If the table were absent, the
+same cell could create it.
+
+418
+00:25:24,194 --> 00:25:27,326
+That's why we checked first
+and avoided running this cell.
+
+419
+00:25:28,366 --> 00:25:32,515
+Cell five examines saved results.
+It can find Trip B at capacity with
+
+420
+00:25:32,515 --> 00:25:36,603
+either comparison operator. It never
+checks what we predicted for B.
+
+421
+00:25:37,643 --> 00:25:39,586
+Use the separate outcome test. If we
+
+422
+00:25:39,586 --> 00:25:41,906
+automate this notebook
+later, we'll need to
+
+423
+00:25:41,906 --> 00:25:43,903
+separate the historical exercise from
+
+424
+00:25:43,903 --> 00:25:46,008
+the checks we expect
+a release to pass.
+
+425
+00:25:46,968 --> 00:25:51,023
+Open the saved table again.
+There's B, still Yes, No, Review.
+
+426
+00:25:51,023 --> 00:25:55,278
+That's the original evidence we
+wanted to keep. Leave it intact.
+
+427
+00:25:56,138 --> 00:25:59,978
+Remove only the temporary checks and
+recheck source control. Keep the
+
+428
+00:25:59,978 --> 00:26:03,929
+original five cells, the files and
+the saved table for the next lesson.
+
+429
+00:26:04,869 --> 00:26:08,874
+Our pull request exposed three extra
+changes behind a one character fix.
+
+430
+00:26:09,914 --> 00:26:14,902
+We revised the binding, tested the
+import, merged in Git and updated Dev.
+
+431
+00:26:15,942 --> 00:26:20,040
+Runtime identifiers showed us where
+the notebook was reading. Comparing
+
+432
+00:26:20,040 --> 00:26:24,023
+all six rows showed us what changed.
+Remember both kinds of evidence.
+
+433
+00:26:25,063 --> 00:26:28,237
+Try this original exam
+question. Each new branch
+
+434
+00:26:28,237 --> 00:26:31,410
+workspace needs its own
+lakehouse without manual
+
+435
+00:26:31,410 --> 00:26:34,319
+edits. Both items are
+versioned together. No
+
+436
+00:26:34,319 --> 00:26:37,625
+pipeline runs during
+branching. Which design fits?
+
+437
+00:26:39,185 --> 00:26:42,909
+Option A. Add a default lakehouse
+deployment rule to Test.
+
+438
+00:26:43,949 --> 00:26:46,674
+Option B. Use destination-local
+Git binding and
+
+439
+00:26:46,674 --> 00:26:49,167
+verify the logical
+dependency after import.
+
+440
+00:26:50,207 --> 00:26:53,535
+Option C. Point every branch
+at a fixed central lakehouse.
+
+441
+00:27:02,895 --> 00:27:05,584
+Choose B. The constraint
+is when the link must be
+
+442
+00:27:05,584 --> 00:27:08,327
+established. It has to work
+during the Git import.
+
+443
+00:27:09,367 --> 00:27:12,100
+A deployment rule could
+choose a target during
+
+444
+00:27:12,100 --> 00:27:14,417
+promotion, but no
+pipeline runs here. A
+
+445
+00:27:14,417 --> 00:27:16,972
+central lakehouse can
+suit shared reference
+
+446
+00:27:16,972 --> 00:27:19,823
+data, but each branch
+needs independent storage.
+
+447
+00:27:20,863 --> 00:27:23,787
+Check that the logical reference
+resolves to the lakehouse
+
+448
+00:27:23,787 --> 00:27:26,609
+in the new workspace, then
+verify it in a fresh session.
+
+449
+00:27:27,649 --> 00:27:29,453
+In Chapter Five, we'll move from
+
+450
+00:27:29,453 --> 00:27:31,765
+reviewing code to
+promoting our solution.
+
+451
+00:27:31,765 --> 00:27:34,020
+How do we get it from
+Dev into Test, and
+
+452
+00:27:34,020 --> 00:27:36,050
+which lakehouse should it use there?
